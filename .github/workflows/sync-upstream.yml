@@ -1,0 +1,30 @@
+name: Sync Upstream Develop to Main
+
+on:
+  schedule:
+    # 每天 UTC 时间 0 点（北京时间 8 点）自动运行一次
+    - cron: '0 0 * * *'
+  # 允许你在 Actions 页面手动点击按钮触发
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout your repository
+        uses: actions/checkout@v4
+        with:
+          # 检出你的 main 分支作为目标
+          ref: main
+
+      - name: Sync from upstream develop
+        uses: aormsby/Fork-Sync-With-Upstream-action@v3.4
+        with:
+          # 上游仓库地址
+          upstream_sync_repo: ChatGPTNextWeb/NextChat
+          # 上游仓库的源分支
+          upstream_sync_branch: develop
+          # 你仓库中接收更新的目标分支
+          target_sync_branch: main
+          # 使用 GitHub 自动生成的令牌，拥有第一步设置的写权限
+          target_repo_token: ${{ secrets.GITHUB_TOKEN }}
